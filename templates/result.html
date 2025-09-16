@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}🌿 AI Climate Risk Dashboard - Results{% endblock %}
+
+{% block content %}
+
+<h1>🌎 Climate Risk Analysis Result</h1>
+
+<div class="card">
+  <h2>📍 State: {{ state if state else "-" }}</h2>
+  <h3>📅 Year: {{ year if year else "-" }}</h3>
+  <h3>⛅ Season: {{ season if season else "-" }}</h3>
+
+  {% if risk_level %}
+    <p><strong>📊 Predicted Risk Level (English):</strong> {{ risk_level }}</p>
+  {% endif %}
+
+  {% if recommendation %}
+    <p><strong>🤖 AI Recommendation (English):</strong> {{ recommendation }}</p>
+  {% endif %}
+
+  {% if risk_level_kn or recommendation_kn %}
+    <hr>
+    <h2>🌐 Official Language Output</h2>
+    {% if risk_level_kn %}
+      <p><strong>📊 Risk Level (Regional):</strong> {{ risk_level_kn }}</p>
+    {% endif %}
+    {% if recommendation_kn %}
+      <p><strong>💡 Recommendation (Regional):</strong> {{ recommendation_kn }}</p>
+    {% endif %}
+  {% endif %}
+
+  {% if forecast_result %}
+    <hr>
+    <h2>📈 Forecast Output</h2>
+    <p>{{ forecast_result }}</p>
+  {% endif %}
+
+  {% if forecast_result_graph and forecast_labels and forecast_values %}
+    <hr>
+    <h2>📊 Forecast Visualization</h2>
+    <canvas id="forecastChart" width="600" height="300"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const ctx = document.getElementById('forecastChart').getContext('2d');
+      const forecastChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: {{ forecast_labels | safe }},
+          datasets: [{
+            label: '{{ forecast_target }}',
+            data: {{ forecast_values | safe }},
+            fill: false,
+            borderColor: 'rgb(75, 192, 192)',
+            tension: 0.2
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: true },
+            title: { display: true, text: 'Forecasted {{ forecast_target }} Values' }
+          }
+        }
+      });
+    </script>
+  {% endif %}
+
+  {% if query_result %}
+    <hr>
+    <h2>💬 NLP Query Result</h2>
+    <pre style="white-space: pre-wrap; font-size: 1.05em;">{{ query_result }}</pre>
+  {% endif %}
+
+  <br>
+  <a href="/" class="button">⬅️ Back to Home</a>
+</div>
+
+{% endblock %}

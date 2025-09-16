@@ -1,0 +1,192 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #ffffff;
+  background: url('/static/ai1.jpg') no-repeat center center fixed;
+  background-size: cover;
+  animation: backgroundSlider 24s infinite linear;
+}
+
+/* Rotating Background */
+@keyframes backgroundSlider {
+  0%   { background-image: url('/static/ai1.jpg'); }
+  33%  { background-image: url('/static/ai2.jpg'); }
+  66%  { background-image: url('/static/ai3.jpg'); }
+  100% { background-image: url('/static/ai1.jpg'); }
+}
+
+/* Container */
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 15px;
+  box-shadow: 0 0 12px #00000088;
+  margin-top: 40px;
+}
+
+/* Headings */
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2em;
+  color: #00ffcc;
+}
+
+h2 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+h3 {
+  color: #ffffff;
+}
+
+/* Card Box */
+.card {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 10px #00000055;
+}
+
+/* Labels and Form Inputs */
+label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: bold;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  background-color: #f2f2f2;
+  color: #000;
+  font-size: 1em;
+}
+
+/* Buttons */
+button {
+  background-color: #00b894;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #019874;
+}
+
+/* Link Button */
+.button {
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  background-color: #6c5ce7;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-top: 20px;
+}
+
+.button:hover {
+  background-color: #4834d4;
+}
+
+/* Forecast/NLP Section Styles (Optional) */
+hr {
+  border: none;
+  height: 1px;
+  background-color: #ffffff33;
+  margin: 20px 0;
+}
+
+/* Responsive */
+@media screen and (max-width: 600px) {
+  .container {
+    padding: 15px;
+  }
+}
+/* Dark Mode */
+body.dark-mode {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+body.dark-mode .card {
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode input,
+body.dark-mode select {
+  background-color: #2a2a2a;
+  color: #fff;
+}
+
+/* Toggle Switch UI */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 30px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  top: 0; left: 0;
+  right: 0; bottom: 0;
+  background-color: #ccc;
+  border-radius: 24px;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+
