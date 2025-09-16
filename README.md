@@ -26,4 +26,24 @@ It helps organizations and policymakers understand potential threats like extrem
 ---
 
 📂 Project Structure
+Installation & Setup
+
+1.Create virtual environment
+
+ python -m venv venv
+ venv\Scripts\activate   For Windows
+
+2.Install dependencies
+
+  pip install -r requirements.txt
+
+3.Run the Flask app
+  
+  python app.py
+
+
+
+
+
+
 
